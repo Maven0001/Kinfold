@@ -165,3 +165,96 @@ export const settlements: { from: string; to: string; amount: number }[] = [
 export const tasksThisMonth: Record<string, number> = { "m-tunde": 14, "m-kemi": 22, "m-dayo": 3 };
 
 export const parentChannel = "WhatsApp";
+
+/* ---------- Emergency card (screen 06) ---------- */
+
+export type EmergencyCard = {
+  slug: string; // unguessable public link id
+  parentId: string;
+  sex: string;
+  bloodType: string;
+  allergies: string[];
+  conditions: string[];
+  doctor: { name: string; place: string };
+  contacts: { name: string; relation: string; phone: string }[];
+};
+
+export const emergencyCards: EmergencyCard[] = [
+  {
+    slug: "mama-adebayo-7k2f9q",
+    parentId: "p-mama",
+    sex: "Female",
+    bloodType: "O+",
+    allergies: ["Penicillin", "Sulfa drugs"],
+    conditions: ["Hypertension", "Type 2 diabetes"],
+    doctor: { name: "Dr. Okafor", place: "UCH Ibadan" },
+    contacts: [
+      { name: "Kemi", relation: "daughter, Ibadan", phone: "+234 803 000 0000" },
+      { name: "Tunde", relation: "son, London", phone: "+44 7700 900000" },
+    ],
+  },
+];
+
+/* ---------- Helper link (screen 07) ---------- */
+
+export type HelperTask = {
+  id: string;
+  title: string;
+  hint: string;
+  kind: "simple" | "bp-reading" | "purchase";
+  done: boolean;
+  doneAt?: string;
+  budget?: number;
+};
+
+export type HelperLink = {
+  token: string; // in production: a signed, expiring token (only its hash is stored)
+  helperId: string;
+  sentById: string;
+  dateLabel: string;
+  tasks: HelperTask[];
+};
+
+export const helperLinks: HelperLink[] = [
+  {
+    token: "demo-bisi-12dec",
+    helperId: "m-bisi",
+    sentById: "m-tunde",
+    dateLabel: "Thursday 12 Dec",
+    tasks: [
+      { id: "t1", title: "Give 1:00 PM Metformin with lunch", hint: "1 tablet with food", kind: "simple", done: true, doneAt: "1:12 PM" },
+      { id: "t2", title: "Take BP reading at 6:00 PM", hint: "Enter the numbers from the machine", kind: "bp-reading", done: false },
+      { id: "t3", title: "Buy groceries", hint: "Snap the receipt", kind: "purchase", done: false, budget: 25_000 },
+    ],
+  },
+];
+
+/* ---------- Activity feed (screen 12) ---------- */
+
+export type ActivityKind = "checkin" | "task" | "money" | "alert";
+
+export type Activity = {
+  id: string;
+  kind: ActivityKind;
+  actorId?: string; // member who did it; empty for system events
+  title: string;
+  detail: string;
+  day: "Today" | "Yesterday";
+  unread: boolean;
+};
+
+export const activity: Activity[] = [
+  { id: "ac1", kind: "checkin", title: "Mama confirmed her 8:00 AM Amlodipine", detail: "8:05 AM · WhatsApp reply", day: "Today", unread: true },
+  { id: "ac2", kind: "task", actorId: "m-bisi", title: "Mrs Bisi gave the 1:00 PM Metformin", detail: "1:12 PM · helper link", day: "Today", unread: true },
+  { id: "ac3", kind: "task", actorId: "m-kemi", title: "Kemi booked the clinic visit for Thursday", detail: "11:30 AM", day: "Today", unread: false },
+  { id: "ac4", kind: "alert", title: "No reply to the 6:00 PM BP reminder", detail: "Auto-call at 7:00 PM unanswered · family alerted", day: "Yesterday", unread: false },
+  { id: "ac5", kind: "money", actorId: "m-bisi", title: "Mrs Bisi logged groceries · ₦26,700", detail: "Split by family %", day: "Yesterday", unread: false },
+  { id: "ac6", kind: "money", actorId: "m-dayo", title: "Dayo paid ₦25,000 to Tunde", detail: "Settling up for December", day: "Yesterday", unread: false },
+];
+
+/* ---------- Onboarding (screens 09–10) ---------- */
+
+export const reminderLanguages = ["English", "Yorùbá", "Pidgin", "Hausa", "Igbo"] as const;
+
+/** Approximate NGN -> GBP rate, for display only. A real build fetches a daily rate. */
+export const ngnToGbp = 1 / 2020;

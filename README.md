@@ -21,7 +21,16 @@ npm run dev     # http://localhost:3000
 | `/money` | 05 · Money | Built (balances computed in `lib/money.ts`) |
 | `/family` | 08 · Family | Built |
 
-Not built yet: 04 parent check-in (WhatsApp, not a web page), 06 emergency card, 07 helper link, 09–10 onboarding, 11 add expense, 12 activity, 13 empty state.
+| `/onboarding/parent` | 09 · Add parent | Built (form) |
+| `/onboarding/reminders` | 10 · Reminder channel | Built (form) |
+| `/today/new` | 13 · Today, new family | Built |
+| `/activity` | 12 · Activity feed | Built (filters, mark read) |
+| `/expenses/new` | 11 · Add expense | Built (live split preview) |
+| `/card/[slug]` | 06 · Emergency card | Built (public link, share, print) — try `/card/mama-adebayo-7k2f9q` |
+| `/h/[token]` | 07 · Helper link | Built (no login) — try `/h/demo-bisi-12dec` |
+
+Screen 04 (parent check-in) is a WhatsApp/SMS conversation, not a web page; it arrives with the messaging work in Phase 2.
+Forms don't save anywhere yet: they navigate onward or show a confirmation.
 
 ## Where things live
 

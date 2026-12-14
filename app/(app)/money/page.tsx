@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Calendar, Car, HeartPulse, Pill, Plus, ShoppingBasket, Users, type LucideIcon } from "lucide-react";
 import { IconButton, PageHeader } from "@/components/page-header";
 import { Avatar } from "@/components/ui/avatar";
@@ -90,10 +91,13 @@ export default function MoneyPage() {
 
       {/* Floating "Add expense" button, sits just above the bottom nav */}
       <div className="sticky bottom-[100px] z-20 mt-auto flex justify-end">
-        <button className="inline-flex items-center gap-2 rounded-full bg-accent py-3.5 pr-5 pl-4 text-[15px] font-bold text-inverse shadow-[0_8px_20px_rgba(242,118,90,0.35)]">
+        <Link
+          href="/expenses/new"
+          className="inline-flex items-center gap-2 rounded-full bg-accent py-3.5 pr-5 pl-4 text-[15px] font-bold text-inverse shadow-[0_8px_20px_rgba(242,118,90,0.35)]"
+        >
           <Plus className="size-5" aria-hidden />
           Add expense
-        </button>
+        </Link>
       </div>
     </main>
   );
