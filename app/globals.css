@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens, copied from the Figma file "Kinfold – Family Care Hub".
+ * Figma variable name -> CSS variable -> Tailwind class, e.g.
+ *   brand/primary -> --color-primary -> bg-primary / text-primary
+ */
+@theme {
+  /* Backgrounds */
+  --color-canvas: #faf7f2; /* bg/canvas */
+  --color-surface: #ffffff; /* bg/surface */
+  --color-subtle: #f3eee6; /* bg/subtle */
+
+  /* Brand */
+  --color-primary: #0f5c55; /* brand/primary */
+  --color-primary-tint: #e3f0ee; /* brand/primary-tint */
+  --color-accent: #f2765a; /* brand/accent */
+  --color-accent-tint: #fdece7; /* brand/accent-tint */
+
+  /* Text */
+  --color-ink: #1c2422; /* text/primary */
+  --color-muted: #6b7672; /* text/secondary */
+  --color-inverse: #ffffff; /* text/inverse */
+
+  /* Borders */
+  --color-line: #ece6dc; /* border/default */
+
+  /* Status */
+  --color-success: #2e9e6a;
+  --color-success-tint: #e4f4ec;
+  --color-warning: #c98419;
+  --color-warning-tint: #fcf1de;
+  --color-danger: #d64545;
+  --color-danger-tint: #fbe5e5;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 20px;
+  --radius-hero: 24px;
+}
+
+/* Text styles, matching the Figma text styles */
+@utility text-display {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+@utility text-h1 {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+@utility text-h2 {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+@utility text-body {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+}
+@utility text-body-strong {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+}
+@utility text-small {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+@utility text-caption {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+@utility text-overline {
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body {
+  background: var(--color-subtle);
+  color: var(--color-ink);
+}
