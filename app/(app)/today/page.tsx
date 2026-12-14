@@ -48,13 +48,14 @@ export default function TodayPage() {
           </p>
           <h1 className="text-h1">Mum’s day</h1>
         </div>
-        <button
-          aria-label="Notifications, 1 unread"
+        <Link
+          href="/activity"
+          aria-label="Notifications, new activity"
           className="relative inline-flex size-10 items-center justify-center rounded-full border border-line bg-surface"
         >
           <Bell className="size-5" />
           <span className="absolute top-[7px] right-[7px] size-[9px] rounded-full border-2 border-surface bg-accent" />
-        </button>
+        </Link>
       </header>
 
       {/* Parent switcher */}

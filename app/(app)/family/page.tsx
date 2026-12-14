@@ -1,10 +1,36 @@
-import { Plus, Share2, Users } from "lucide-react";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { ChevronRight, HeartPulse, Link2, Plus, Share2, Users } from "lucide-react";
 import { IconButton, PageHeader } from "@/components/page-header";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { currentUser, members, parent, parentChannel, tasksThisMonth, type Member } from "@/lib/mock";
+import { Card, IconTile } from "@/components/ui/card";
+import {
+  currentUser,
+  emergencyCards,
+  helperLinks,
+  members,
+  parent,
+  parentChannel,
+  tasksThisMonth,
+  type Member,
+} from "@/lib/mock";
+
+function ShortcutRow({ href, icon, tone, title, hint }: { href: string; icon: ReactNode; tone: string; title: string; hint: string }) {
+  return (
+    <li className="border-b border-line last:border-b-0">
+      <Link href={href} className="flex items-center gap-3 py-[11px]">
+        <IconTile className={tone}>{icon}</IconTile>
+        <span className="min-w-0 flex-1">
+          <span className="block text-body-strong">{title}</span>
+          <span className="block text-caption text-muted">{hint}</span>
+        </span>
+        <ChevronRight className="size-[18px] text-muted" aria-hidden />
+      </Link>
+    </li>
+  );
+}
 
 const roleLabel: Record<Member["role"], string> = { admin: "Admin", family: "Family", helper: "Helper" };
 const roleDetail: Record<Member["role"], string> = { admin: "Coordinator", family: "Family", helper: "Home helper" };
@@ -83,6 +109,13 @@ export default function FamilyPage() {
           </div>
         </section>
       )}
+
+      <Card className="py-1">
+        <ul>
+          <ShortcutRow href={`/card/${emergencyCards[0].slug}`} icon={<HeartPulse className="size-5" />} tone="bg-danger-tint text-danger" title="Emergency health card" hint="Share, print or keep on the fridge" />
+          <ShortcutRow href={`/h/${helperLinks[0].token}`} icon={<Link2 className="size-5" />} tone="bg-accent-tint text-accent" title="Mrs Bisi’s task link" hint="See what the helper sees today" />
+        </ul>
+      </Card>
 
       <Button block>Invite a family member</Button>
     </main>

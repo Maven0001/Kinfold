@@ -42,7 +42,7 @@ export default function WelcomePage() {
       </section>
 
       <div className="mt-auto flex flex-col gap-3">
-        <Button href="/today" block>
+        <Button href="/onboarding/parent" block>
           Create a family space
         </Button>
         <Button href="/today" variant="secondary" block>
