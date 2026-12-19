@@ -72,7 +72,9 @@ export default function MoneyPage() {
             <p className="flex-1 text-small">
               {debtor.name} owes {formatNaira(-debt!)}
             </p>
-            <button className="rounded-[10px] bg-surface px-3 py-[7px] text-caption text-primary">Remind</button>
+            <Link href="/money/settle" className="rounded-[10px] bg-surface px-3 py-[7px] text-caption text-primary">
+              Settle up
+            </Link>
           </div>
         )}
       </section>

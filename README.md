@@ -28,6 +28,16 @@ npm run dev     # http://localhost:3000
 | `/expenses/new` | 11 · Add expense | Built (live split preview) |
 | `/card/[slug]` | 06 · Emergency card | Built (public link, share, print) — try `/card/mama-adebayo-7k2f9q` |
 | `/h/[token]` | 07 · Helper link | Built (no login) — try `/h/demo-bisi-12dec` |
+| `/sign-in` | 14 · Sign in | Built (magic link, mock) |
+| `/sign-in/check-email` | 14b · Check your email | Built (resend cooldown) |
+| `/join/[token]` | 15 · Join a family | Built — try `/join/join-adebayo-7k2f` |
+| `/family/invite` | 16 · Invite family | Built (WhatsApp share, copy, roles) |
+| `/meds/new` | 17 · Add medicine | Built (times, food, pill count) |
+| `/family/helper` | 18 · Helper tasks | Built (share / turn off link) |
+| `/alerts/[id]` | 19 · Missed check-in alert | Built — try `/alerts/a1` |
+| `/money/settle` | 20 · Settle up | Built (computed from balances) |
+| `/family/parent` | 21 · Mama’s details | Built (allergies, contacts, public card) |
+| `/settings` | 22 · Settings | Built (notification switches) |
 
 Screen 04 (parent check-in) is a WhatsApp/SMS conversation, not a web page; it arrives with the messaging work in Phase 2.
 Forms don't save anywhere yet: they navigate onward or show a confirmation.

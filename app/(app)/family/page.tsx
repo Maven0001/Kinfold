@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ChevronRight, HeartPulse, Link2, Plus, Share2, Users } from "lucide-react";
+import { ChevronRight, HeartPulse, Link2, Plus, Settings, Share2, Users } from "lucide-react";
 import { IconButton, PageHeader } from "@/components/page-header";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -9,7 +9,6 @@ import { Card, IconTile } from "@/components/ui/card";
 import {
   currentUser,
   emergencyCards,
-  helperLinks,
   members,
   parent,
   parentChannel,
@@ -48,14 +47,24 @@ export default function FamilyPage() {
         eyebrow="Adebayo family"
         title="Family"
         action={
-          <IconButton label="Share invite link">
-            <Share2 className="size-5" />
-          </IconButton>
+          <div className="flex gap-2">
+            <IconButton label="Share invite link" href="/family/invite">
+              <Share2 className="size-5" />
+            </IconButton>
+            <IconButton label="Settings" href="/settings">
+              <Settings className="size-5" />
+            </IconButton>
+          </div>
         }
       />
 
       <Card className="flex flex-col gap-3">
-        <p className="text-overline text-muted">Caring for</p>
+        <div className="flex items-center justify-between">
+          <p className="text-overline text-muted">Caring for</p>
+          <Link href="/family/parent" className="text-small text-primary">
+            Edit details
+          </Link>
+        </div>
         <div className="flex items-center gap-3">
           <Avatar initials={parent.initials} tone="primary" size={44} label={parent.name} />
           <div className="min-w-0 flex-1">
@@ -113,11 +122,13 @@ export default function FamilyPage() {
       <Card className="py-1">
         <ul>
           <ShortcutRow href={`/card/${emergencyCards[0].slug}`} icon={<HeartPulse className="size-5" />} tone="bg-danger-tint text-danger" title="Emergency health card" hint="Share, print or keep on the fridge" />
-          <ShortcutRow href={`/h/${helperLinks[0].token}`} icon={<Link2 className="size-5" />} tone="bg-accent-tint text-accent" title="Mrs Bisi’s task link" hint="See what the helper sees today" />
+          <ShortcutRow href="/family/helper" icon={<Link2 className="size-5" />} tone="bg-accent-tint text-accent" title="Mrs Bisi’s tasks" hint="Set her daily list and share her link" />
         </ul>
       </Card>
 
-      <Button block>Invite a family member</Button>
+      <Button block href="/family/invite">
+        Invite a family member
+      </Button>
     </main>
   );
 }
