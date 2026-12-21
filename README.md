@@ -54,3 +54,7 @@ Forms don't save anywhere yet: they navigate onward or show a confirmation.
 
 1. Build the remaining Figma screens on mock data.
 2. Phase 2: Supabase schema + auth, then the reminder → reply → dashboard loop.
+
+## License
+
+[MIT](LICENSE) © 2026 Ibrahim Ayinde
