@@ -23,7 +23,7 @@ export default function MedsPage() {
         eyebrow={parent.displayName}
         title="Medications"
         action={
-          <IconButton label="Add medication" filled>
+          <IconButton label="Add medication" filled href="/meds/new">
             <Plus className="size-5" />
           </IconButton>
         }

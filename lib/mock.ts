@@ -23,6 +23,7 @@ export type Parent = {
   initials: string;
   age: number;
   city: string;
+  phone: string;
   timezone: string;
 };
 
@@ -50,7 +51,14 @@ export type Appointment = {
   escortId: string;
 };
 
-export const currentUser = { id: "m-tunde", firstName: "Tunde", timezone: "Europe/London" };
+export const currentUser = {
+  id: "m-tunde",
+  firstName: "Tunde",
+  fullName: "Tunde Adebayo",
+  email: "tunde@example.com",
+  city: "London",
+  timezone: "Europe/London",
+};
 
 export const members: Member[] = [
   { id: "m-tunde", name: "Tunde", initials: "TA", role: "admin", city: "London", tone: "accent" },
@@ -66,6 +74,7 @@ export const parent: Parent = {
   initials: "MA",
   age: 74,
   city: "Ibadan",
+  phone: "+234 803 000 0000",
   timezone: "Africa/Lagos",
 };
 
@@ -172,10 +181,12 @@ export type EmergencyCard = {
   slug: string; // unguessable public link id
   parentId: string;
   sex: string;
+  dateOfBirth: string;
   bloodType: string;
   allergies: string[];
   conditions: string[];
-  doctor: { name: string; place: string };
+  doctor: { name: string; place: string; phone: string };
+  isPublic: boolean;
   contacts: { name: string; relation: string; phone: string }[];
 };
 
@@ -184,12 +195,14 @@ export const emergencyCards: EmergencyCard[] = [
     slug: "mama-adebayo-7k2f9q",
     parentId: "p-mama",
     sex: "Female",
+    dateOfBirth: "1952-03-12",
     bloodType: "O+",
     allergies: ["Penicillin", "Sulfa drugs"],
     conditions: ["Hypertension", "Type 2 diabetes"],
-    doctor: { name: "Dr. Okafor", place: "UCH Ibadan" },
+    doctor: { name: "Dr. Okafor", place: "UCH Ibadan", phone: "+234 2 241 0088" },
+    isPublic: true,
     contacts: [
-      { name: "Kemi", relation: "daughter, Ibadan", phone: "+234 803 000 0000" },
+      { name: "Kemi", relation: "daughter, Ibadan", phone: "+234 805 111 2222" },
       { name: "Tunde", relation: "son, London", phone: "+44 7700 900000" },
     ],
   },
@@ -258,3 +271,73 @@ export const reminderLanguages = ["English", "Yorùbá", "Pidgin", "Hausa", "Igb
 
 /** Approximate NGN -> GBP rate, for display only. A real build fetches a daily rate. */
 export const ngnToGbp = 1 / 2020;
+
+/* ---------- Invites (screens 15–16) ---------- */
+
+export type InviteRole = "carer" | "updates" | "helper";
+
+export type Invite = {
+  token: string; // in production: random, single-use, stored hashed
+  invitedById: string;
+  name: string;
+  initials: string;
+  role: InviteRole;
+  sentLabel: string;
+  expiresInDays: number;
+};
+
+/** Open invites. The first is the demo link Kemi opens on screen 15. */
+export const invites: Invite[] = [
+  { token: "join-adebayo-7k2f", invitedById: "m-tunde", name: "Kemi Adebayo", initials: "KA", role: "carer", sentLabel: "Today", expiresInDays: 6 },
+  { token: "join-adebayo-q81m", invitedById: "m-tunde", name: "Aunty Funmi", initials: "AF", role: "updates", sentLabel: "2 days ago", expiresInDays: 5 },
+];
+
+export const familyInviteLink = "kinfold.app/join/adebayo-7k2f";
+
+/* ---------- Helper setup (screen 18) ---------- */
+
+export const helperSchedule = { helperId: "m-bisi", days: "Mon–Sat", hours: "10 AM – 4 PM", linkActive: true };
+export const helperFloat = { amount: 40_000, left: 14_000, fundedById: "m-tunde" };
+
+/* ---------- Alert detail (screen 19) ---------- */
+
+export type AlertStep = { time: string; text: string; tone: "neutral" | "warning" | "danger" };
+
+export type AlertDetail = {
+  id: string; // matches `alerts[].id`
+  title: string;
+  subject: string;
+  day: string;
+  steps: AlertStep[];
+};
+
+export const alertDetails: AlertDetail[] = [
+  {
+    id: "a1",
+    title: "Mama’s 6:00 PM BP reading wasn’t done",
+    subject: "Evening blood pressure check · yesterday",
+    day: "Yesterday",
+    steps: [
+      { time: "18:00", text: "Reminder sent on WhatsApp", tone: "neutral" },
+      { time: "18:30", text: "Second reminder · no reply", tone: "neutral" },
+      { time: "19:00", text: "Automatic call · not answered", tone: "warning" },
+      { time: "20:00", text: "Kemi and Tunde alerted", tone: "danger" },
+    ],
+  },
+];
+
+/* ---------- Settings (screen 22) ---------- */
+
+export const reminderSettings = {
+  channel: "WhatsApp",
+  language: "Yorùbá",
+  quietHours: "10 PM – 6 AM",
+  escalation: "30m · 1h · 2h",
+};
+
+export const notificationPrefs = [
+  { id: "missed", title: "Missed medicine", hint: "Always on, so no alert gets missed", on: true, locked: true },
+  { id: "summary", title: "Daily summary", hint: "9:00 PM, your time", on: true },
+  { id: "money", title: "Money updates", hint: "New expenses and settle-ups", on: false },
+  { id: "helper", title: "Helper updates", hint: "When Mrs Bisi sends a report", on: true },
+];

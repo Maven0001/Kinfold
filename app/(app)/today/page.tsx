@@ -103,15 +103,20 @@ export default function TodayPage() {
         <section key={a.id} role="alert" className="flex gap-3 rounded-[18px] bg-danger-tint p-3.5">
           <TriangleAlert className="size-5 shrink-0 text-danger" aria-hidden />
           <div className="flex flex-col gap-2">
-            <p className="text-body-strong">{a.title}</p>
+            <Link href={`/alerts/${a.id}`} className="text-body-strong underline-offset-2 hover:underline">
+              {a.title}
+            </Link>
             <p className="text-small text-muted">{a.body}</p>
-            <div className="flex gap-2">
-              <a href="tel:+2348030000000" className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-[7px] text-caption text-danger">
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={`tel:${parent.phone.replace(/\s/g, "")}`}
+                className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-[7px] text-caption text-danger"
+              >
                 <Phone className="size-3.5" aria-hidden /> Call Mum
               </a>
-              <button className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-[7px] text-caption text-danger">
-                <MessageCircle className="size-3.5" aria-hidden /> Ask Mrs Bisi
-              </button>
+              <Link href={`/alerts/${a.id}`} className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-[7px] text-caption text-danger">
+                <MessageCircle className="size-3.5" aria-hidden /> What happened
+              </Link>
             </div>
           </div>
         </section>

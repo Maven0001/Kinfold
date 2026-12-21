@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, ChevronLeft, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
@@ -87,6 +87,110 @@ export function Segmented<T extends string>({
         </button>
       ))}
     </div>
+  );
+}
+
+/** On/off switch (Figma "Toggle"). */
+export function Switch({
+  checked,
+  onChange,
+  label,
+  disabled,
+}: {
+  checked: boolean;
+  onChange?: (v: boolean) => void;
+  label: string;
+  disabled?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      disabled={disabled}
+      onClick={() => onChange?.(!checked)}
+      className={cn(
+        "relative h-[26px] w-11 shrink-0 rounded-full transition-colors disabled:opacity-50",
+        checked ? "bg-primary" : "bg-line",
+      )}
+    >
+      <span
+        aria-hidden
+        className={cn("absolute top-[3px] left-[3px] size-5 rounded-full bg-surface shadow-sm transition-transform", checked && "translate-x-[18px]")}
+      />
+    </button>
+  );
+}
+
+/** Small uppercase heading above a group of fields or a list. */
+export function SectionLabel({ children }: { children: ReactNode }) {
+  return <h2 className="text-overline text-muted">{children}</h2>;
+}
+
+/** Tappable list row: icon or avatar, title, hint, then a value, control or chevron. */
+export function ListRow({
+  href,
+  lead,
+  title,
+  hint,
+  value,
+  trailing,
+  danger,
+  onClick,
+}: {
+  href?: string;
+  lead?: ReactNode;
+  title: string;
+  hint?: string;
+  value?: string;
+  trailing?: ReactNode;
+  danger?: boolean;
+  onClick?: () => void;
+}) {
+  const body = (
+    <>
+      {lead}
+      <span className="min-w-0 flex-1">
+        <span className={cn("block text-body-strong", danger && "text-danger")}>{title}</span>
+        {hint && <span className="block text-caption text-muted">{hint}</span>}
+      </span>
+      {value && <span className="text-small text-muted">{value}</span>}
+      {trailing ?? (href || onClick ? <ChevronRight className="size-[18px] shrink-0 text-muted" aria-hidden /> : null)}
+    </>
+  );
+  const cls = "flex w-full items-center gap-3 py-3 text-left";
+  return (
+    <li className="border-b border-line last:border-b-0">
+      {href ? (
+        <Link href={href} className={cls}>
+          {body}
+        </Link>
+      ) : onClick ? (
+        <button type="button" onClick={onClick} className={cls}>
+          {body}
+        </button>
+      ) : (
+        <div className={cls}>{body}</div>
+      )}
+    </li>
+  );
+}
+
+/** Dashed "add something" box, e.g. a photo upload. */
+export function DashedAction({ icon, title, hint, onClick }: { icon: ReactNode; title: string; hint?: string; onClick?: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex w-full items-center gap-3 rounded-2xl border-[1.5px] border-dashed border-line p-3.5 text-left"
+    >
+      <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-tint text-primary">{icon}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-body-strong">{title}</span>
+        {hint && <span className="block text-caption text-muted">{hint}</span>}
+      </span>
+    </button>
   );
 }
 

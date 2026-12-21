@@ -2,6 +2,7 @@ import { Check, Receipt } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { IconTile } from "@/components/ui/card";
+import { invites } from "@/lib/mock";
 
 const previews = [
   { icon: Check, tile: "bg-success-tint text-success", title: "Mum took her 8:00 AM pills", sub: "2 min ago · via WhatsApp" },
@@ -42,10 +43,11 @@ export default function WelcomePage() {
       </section>
 
       <div className="mt-auto flex flex-col gap-3">
-        <Button href="/onboarding/parent" block>
+        <Button href="/sign-in" block>
           Create a family space
         </Button>
-        <Button href="/today" variant="secondary" block>
+        {/* Demo: a real invite arrives as a /join/<token> link in WhatsApp or email. */}
+        <Button href={`/join/${invites[0].token}`} variant="secondary" block>
           I was invited by family
         </Button>
         <p className="text-center text-caption text-muted">Free for one parent and up to 3 family members</p>
